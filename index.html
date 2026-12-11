@@ -1,24 +1,38 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Childlike Typing Lab</title><style>
-*{box-sizing:border-box}body{margin:0;background:#10182b;color:#f7f4e8;font:16px system-ui,sans-serif}main{max-width:1050px;margin:auto;padding:32px 22px}header{display:flex;justify-content:space-between;align-items:center}small{color:#9fb7b6;letter-spacing:2px}h1{font-size:clamp(44px,8vw,90px);letter-spacing:-.07em;line-height:1;margin:55px 0 20px}h2{font-size:32px}p{line-height:1.7;color:#c1cbd5}button,a{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:13px 22px;background:#eafe82;color:#172032;font-weight:800}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #7de6ef;outline-offset:4px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:38px 0}.tile{display:block;text-decoration:none;color:inherit;background:#23324a;border:1px solid #43536a;border-radius:24px;padding:23px;transition:transform .2s}.tile:hover{transform:translateY(-5px)}.art{height:135px;display:grid;place-items:center;font-size:76px;border-radius:15px;background:radial-gradient(circle,#8d73cb,#252e53)}.tile:nth-child(2) .art{background:radial-gradient(circle,#d1de84,#305a4b)}.tile:nth-child(3) .art{background:radial-gradient(circle,#ffbc71,#7a4257)}.tile h2{font-size:24px;margin-bottom:0}.panel{background:#202d43;border:1px solid #3e4d64;padding:24px;border-radius:22px;margin:20px 0}.stats{display:flex;gap:18px;flex-wrap:wrap}.stat{flex:1;min-width:100px;background:#18243a;padding:14px;border-radius:12px}.stat strong{display:block;font-size:26px;color:#eafe82}.track{height:10px;background:#34435a;border-radius:9px;overflow:hidden;margin:20px 0}.track div{height:100%;background:#eafe82;width:0;transition:width .2s}.prompt{font-size:clamp(20px,4vw,34px);margin:18px 0;overflow-wrap:anywhere;font-family:monospace;color:#a5b3c6}.done{color:#a9ef8b}.next{background:#eafe82;color:#18243a}.bad{background:#f69e9e!important}input{width:100%;padding:16px;color:white;background:#121c30;border:1px solid #869ab8;border-radius:10px;font-size:20px}a{color:#eafe82}footer{margin:40px 0;color:#a4b2c6} [hidden]{display:none!important}#scene{font-size:40px;min-height:50px;letter-spacing:8px}details{margin-top:24px}summary{cursor:pointer;font-weight:bold}
-</style></head><body><main><header><small> C3CREATORS / EXPERIMENT 001</small><a href="#">PORTAL ↗</a></header><section id="portal"><h1>Keep typing<br><span style="color:#eafe82">Childlike.</span></h1><p>速さだけじゃない。指先から、まだ知らない世界へ。<br>今日はどんな遊びを発見する？</p><div class="grid">
-<a class="tile" href="#cosmos"><div class="art">🪐</div><small>01 / DISCOVER</small><h2>宇宙探究</h2><p>科学の小さな驚きを集め、星座を完成させよう。</p>探究する →</a>
-<a class="tile" href="#garden"><div class="art">🌱</div><small>02 / GROW</small><h2>ことばの庭</h2><p>好奇心のことばを打つたびに、庭に花が咲く。</p>育てる →</a>
-<a class="tile" href="#dash"><div class="art">⚡</div><small>03 / CHALLENGE</small><h2>60秒ダッシュ</h2><p>次々に現れる英単語を打ち、自己ベストに挑戦。</p>挑む →</a></div><div class="panel"><h2>遊び方</h2><ol><li>気になる実験を選ぶ。</li><li>スタートを押し、半角英数で表示された文字を入力。</li><li>間違えたらその場で再挑戦。正しいキーで進める。</li><li>結果と自己ベストを確認。記録はこの端末だけに保存。</li></ol><p>キーボード推奨。スマートフォンでは入力欄をタップして遊べます。正確さも楽しもう。</p></div></section>
-<section id="game" hidden><a href="#">← ポータルへ</a><h2 id="name"></h2><p id="desc"></p><div class="stats"><div class="stat">クリア<strong id="count">0</strong></div><div class="stat">時間<strong id="time">0.0</strong></div><div class="stat">正確率<strong id="accuracy">—</strong></div></div><div class="track"><div id="bar"></div></div><div class="panel"><div id="scene" aria-hidden="true"></div><h3 id="jp">準備はいい？</h3><div id="prompt" class="prompt"></div><input id="typing" aria-label="タイピング入力" autocomplete="off" autocapitalize="off" spellcheck="false" disabled placeholder="ここに入力"><p id="feedback" aria-live="polite"></p><button id="start">スタート</button> <button id="reset" hidden>やり直し</button></div><div id="result" class="panel" hidden aria-live="polite"></div><details><summary>この実験の遊び方</summary><p id="rules"></p><p>表示されたローマ字・英単語をそのまま入力。入力方式は半角英数。Escで準備画面に戻れます。</p></details></section><footer>Keep Touching Childlike. / v0.1 — Made for curiosity.</footer></main><script>
-const modes={
-cosmos:{name:'宇宙探究 🪐',desc:'5つの科学の発見を集める冒険。',icon:'⭐',items:[['光も重力の影響を受ける','hikarimojuuryokunoeikyouwoukeru'],['月は少しずつ地球から遠ざかる','tsukihasukoshizutsuchikyuukaratoozakaru'],['太陽もひとつの恒星である','taiyoumohitotsunokouseidearu'],['音は真空を伝わらない','otohashinkuuotsutawaranai'],['星の色は表面温度と関係する','hoshinoirohahyoumenondotokankeisuru'],['水は凍ると体積が増える','mizuha kooruto taisekigafueru'.replaceAll(' ','')]]},
-garden:{name:'ことばの庭 🌱',desc:'5つのオリジナルのことばで庭を育てよう。',icon:'🌸',items:[['まず触れて、それから観察しよう','mazufuretesorekarakansatsushiyou'],['失敗は新しい問いの種','shippaihaatarashiitoinotane'],['寄り道にも宝物がある','yorimichinimotakaramonogaaru'],['知らないことを楽しもう','shiranaikotowotanoshimou'],['今日も小さな発見を','kyoumochiisanahakkenwo'],['好奇心は世界をひらく','koukishin hasekaiwohiraku'.replaceAll(' ','')]]},
-dash:{name:'60秒ダッシュ ⚡',desc:'60秒のうちに英単語をいくつ打てる？',icon:'⚡',items:'curiosity explore wonder discovery spark galaxy orbit ocean forest idea create play touch watch experiment imagine photon gravity question adventure'.split(' ').map(x=>['次の単語',x])}};
-const $=id=>document.getElementById(id);let mode,config,queue=[],pos=0,n=0,correct=0,miss=0,started=0,timer,active=false,current;
-function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
-function route(){stop();mode=location.hash.slice(1);config=modes[mode];$('portal').hidden=!!config;$('game').hidden=!config;if(config){$('name').textContent=config.name;$('desc').textContent=config.desc;$('rules').textContent=mode==='dash'?'60秒以内にできるだけ多くの単語を完成させます。':'ランダムに出る5問を完成させるとゴール。時間制限なし。';ready()}}
-function stop(){clearInterval(timer);active=false;$('typing').disabled=true}
-function ready(){stop();$('count').textContent='0';$('time').textContent='0.0';$('accuracy').textContent='—';$('bar').style.width='0';$('scene').textContent=config.icon;$('jp').textContent='準備はいい？';$('prompt').textContent='';$('typing').value='';$('feedback').textContent='';$('start').hidden=false;$('start').textContent='スタート';$('reset').hidden=true;$('result').hidden=true}
-function start(){stop();queue=shuffle(config.items);pos=n=correct=miss=0;started=performance.now();active=true;$('start').hidden=true;$('reset').hidden=false;$('result').hidden=true;$('typing').disabled=false;$('typing').value='';next();timer=setInterval(tick,100);$('typing').focus()}
-function next(){if(!queue.length)queue=shuffle(config.items);current=queue.shift();pos=0;$('jp').textContent=current[0];draw()}
-function draw(){const p=$('prompt');p.replaceChildren();for(const [i,c] of [...current[1]].entries()){const s=document.createElement('span');s.className=i<pos?'done':i===pos?'next':'';s.textContent=c;p.append(s)}$('scene').textContent=config.icon.repeat(Math.min(12,n+1));$('count').textContent=n;$('accuracy').textContent=correct+miss?Math.round(100*correct/(correct+miss))+'%':'—'}
-function tick(){let elapsed=(performance.now()-started)/1000;$('time').textContent=(mode==='dash'?Math.max(0,60-elapsed):elapsed).toFixed(1)+'s';$('bar').style.width=(mode==='dash'?Math.min(100,elapsed/60*100):n/5*100)+'%';if(mode==='dash'&&elapsed>=60)finish()}
-function finish(){let sec=mode==='dash'?60:(performance.now()-started)/1000;stop();let acc=correct+miss?100*correct/(correct+miss):0;let metric=mode==='dash'?n:sec;let record='';try{let key='childlike-'+mode,old=localStorage.getItem(key);if(old===null||(mode==='dash'?metric>Number(old):metric<Number(old))){localStorage.setItem(key,metric);record=' ✨ 自己ベスト更新！'}else record=' 自己ベスト：'+(mode==='dash'?old+'問':Number(old).toFixed(1)+'秒')}catch{}$('result').hidden=false;$('result').textContent='実験完了！ '+n+'問 / '+sec.toFixed(1)+'秒 / 正確率 '+acc.toFixed(1)+'% / ミス '+miss+' / '+Math.round(correct*60/Math.max(sec,.1))+'打/分。'+record;$('feedback').textContent='また新しい発見へ。';$('start').hidden=false;$('start').textContent='もう一度'}
-function key(c){if(!active)return;if(c.toLowerCase()===current[1][pos]){correct++;pos++;$('feedback').textContent='';if(pos===current[1].length){n++;draw();if(mode!=='dash'&&n>=5){$('bar').style.width='100%';finish();return}next()}else draw()}else{miss++;$('feedback').textContent='大丈夫！ 次は「'+current[1][pos]+'」';draw()}}
-$('typing').addEventListener('input',e=>{if(e.isComposing)return;let v=e.target.value;e.target.value='';for(const c of v)key(c)});$('typing').addEventListener('compositionend',e=>{e.target.value='';$('feedback').textContent='半角英数に切り替えてね。'});$('start').onclick=start;$('reset').onclick=ready;document.addEventListener('keydown',e=>{if(e.key==='Escape'&&config)ready()});window.addEventListener('hashchange',route);route();
-</script></body></html>
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#202032" />
+    <meta
+      name="description"
+      content="星を観測し、ことばの花を育てる。好奇心で遊ぶタイピング実験室。"
+    />
+    <title>Childlike Typing Lab — 好奇心のタイピング実験室</title>
+    <link rel="icon" href="./art/icon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">本文へ</a>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="#home"
+          ><span class="mark" aria-hidden="true">✳</span
+          ><span>Childlike <i>Typing Lab</i></span></a
+        >
+        <nav aria-label="メニュー">
+          <a href="#home">実験室</a><a href="#journal">図鑑</a><a href="#stats">記録</a
+          ><a href="#help">遊び方</a><a href="#settings" aria-label="設定">⚙</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" id="main" tabindex="-1"></main>
+    <footer class="wrap">
+      <span>✳ &nbsp; C3CREATORS</span><span>Keep Touching Childlike.</span>
+    </footer>
+    <aside id="status" role="status"></aside>
+    <button id="update" hidden>新版に更新</button>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

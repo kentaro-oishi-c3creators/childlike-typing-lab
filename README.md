@@ -1,188 +1,78 @@
-<div align="center">
+# Childlike Typing Lab
 
-# 🧪 Childlike Typing Lab
+**Keep Touching Childlike.** 宇宙船を飛ばす一打も、花を咲かせる一打も、ここでは探検の始まりです。
 
-### Keep Typing Childlike.
+**[実験室で遊ぶ ↗](https://kentaro-oishi-c3creators.github.io/childlike-typing-lab/)**　·　[遊び方](https://kentaro-oishi-c3creators.github.io/childlike-typing-lab/#help)　·　[更新履歴](CHANGELOG.md)
 
-**速さだけじゃない。指先から、まだ知らない世界へ。**
+![公開版と同じビルドのポータル](docs/screenshots/portal-desktop.png)
 
-[![Play now](https://img.shields.io/badge/PLAY_NOW-Childlike_Typing_Lab-DAF775?style=for-the-badge&logo=github&logoColor=10182B)](https://kentaro-oishi-c3creators.github.io/childlike-typing-lab/)
+## 最初の実験を選ぶ
 
-![Version](https://img.shields.io/badge/version-v0.1-7C83DB) ![HTML](https://img.shields.io/badge/HTML-CSS%20%2F%20JS-E34F26) ![Hosting](https://img.shields.io/badge/hosting-GitHub%20Pages-222222)
-
-**登録不要 ・ 無料 ・ ブラウザですぐ遊べる**
-
-</div>
-
----
-
-> [!IMPORTANT]
-> **v1.0 本格リニューアル計画 — Codex 実装待ち**
->
-> 現在公開中の v0.1 は実験用プロトタイプです。次のバージョンは、タイピングを入口とした遊びのプラットフォームへ進化させます。
->
-> **開発エージェント向けの詳細仕様・受入基準：[CODEX_BRIEF.md](CODEX_BRIEF.md)**
-
-## 🚀 Next vision — Typing Arcade for the Curious
-
-| ワールド | v1.0で目指す体験（未実装） |
+| ワールド | 指先で起こること |
 | --- | --- |
-| 🪐 Cosmic Expedition | 宇宙船・星座マップ・科学発見図鑑 |
-| 🌱 Garden of Curiosity | 動的に成長する庭・植物コレクション・テーマ |
-| ⚡ Typing Dash | 30/60/120秒・コンボ・弱点分析・難易度 |
-| 🎲 Serendipity | ジャンル横断の謎めいた発見 |
-| 👾 Boss Lab | オリジナルのタイピングバトル |
-| 🎵 Rhythm Lab | 自作リズムとタイピングの融合 |
-| 🧪 Creator Studio | 自作問題パック・保存・共有用エクスポート |
+| [宇宙探究](https://kentaro-oishi-c3creators.github.io/childlike-typing-lab/#cosmos) | 地球から出航。1問ごとに観測窓が開き、一航海を終えるとカードを図鑑へ。月・太陽系・深宇宙まで4航路、計32枚。 |
+| [ことばの庭](https://kentaro-oishi-c3creators.github.io/childlike-typing-lab/#garden) | 32の言葉から芽が伸び、正確率やコンボで花の形と色が変化。春・月夜・秋の庭に8種の植物を残せます。 |
+| [60秒ダッシュ](https://kentaro-oishi-c3creators.github.io/childlike-typing-lab/#dash) | 245の英語・記号入り語句から、難易度に合う問題を出題。30 / 60 / 120秒でローカル記録に挑み、打ち直したキーを練習できます。自己ベストの入力ペースをゴースト表示できます。 |
 
-共通基盤：柔軟なローマ字入力判定、実績、デイリーチャレンジ、プレイ履歴、個人統計、設定、セーブデータ管理、オリジナル演出、アクセシビリティ。すべての詳細と優先順位は実装仕様を参照。
+宇宙と庭は練習5問・標準6問・上級8問。発見を読む間、時計は止まります。どの世界も同じラウンドでは同じ問題を繰り返しません。90%以上の正確率で完走すると、次の難易度に進むボタンが現れます。
 
-### Codexへの引き継ぎプロンプト
+[宇宙の観測カード](docs/screenshots/cosmos-discovery.png) · [庭の開花](docs/screenshots/garden-discovery.png) · [スマートフォン表示](docs/screenshots/portal-mobile.png)
 
-```text
-CODEX_BRIEF.md を最初に全部読んでください。
-既存v0.1をプロトタイプとして扱い、P0を完全実装、
-可能な限りP1まで進めてください。
-計画やモックだけで止まらず、実際にゲームを作り、
-テスト・GitHub Pagesへのデプロイ・README更新まで実施。
-Keep Touching Childlikeを軸に、遊びの体験を優先してください。
+## もうひとつの実験室
+
+- **ふしぎ郵便局**で、夜空・色・音の封筒をシャッフル。合言葉を打って、日常で試せる9通の観察カードを集めます。
+- **からくり蛾の夜**では、次の信号を予告するオリジナルの蛾と遭遇。左右の羽と中心核の3段階を、時間自由の練習または45秒の挑戦でほどきます。
+- **リズム灯台**は60〜150 BPMの4テンポ。視覚の拍と任意のメトロノームに合わせて打ち、通常の正確率と拍からの平均ずれを別々に表示します。
+- **ことばの工房**では自分のかな・ローマ字・英語をプレビューし、庭またはタイムアタックでプレイ。端末に1パックを保存でき、JSONで交換できます。[工房のデータ形式](docs/rules.md)
+- **日替わり・週替わり実験**はローカル日付から同じ出題順を再現。記録ページから直近7日と4週を再訪できます。
+
+## 操作と設定
+
+絵を選び、難易度を決めてスタート。PCは半角英数、スマートフォンは入力欄をタップして英字キーボードを使用します。Tabで移動、Enterで選択、Escで中断操作。タブや入力フォーカスを離れると自動停止し、ボタンで再開します。
+
+かな入力は shi/si、chi/ti、tsu/tu、sha/sya、ja/zya、小書きかな・促音などに対応。入力した綴りに合わせて残りのガイドが変わります。正確率、CPM、5打換算WPM、安定度、スコアの定義はアプリの「遊び方」にも掲載しています。[綴りの境界条件と計時仕様](docs/rules.md)
+
+設定では合成効果音と発見メロディーの音量、ミュート、減動、高コントラスト、アクセントカラー、カウントイン、次キーガイドを変更できます。OSの減動指定も反映します。
+
+## データとオフライン
+
+アカウントは不要です。プレイ・出題の外部API、解析、広告、外部CDNは使いません。ニックネームは任意。記録・図鑑・設定はブラウザに保存します。ゲストプレイ中の成績は永続保存しません。タイピングゲーム内の通信は静的ファイルの取得・更新のみです。
+
+通常のセーブは完了した最新250回と最新480輪を保持し、自己ベストと実績は別に保持します。設定で全体をJSONに書き出し／読み込みできます（最大1 MiB）。庭だけの整理と全体初期化はどちらも確認付き。v0.1の `childlike-cosmos/garden/dash` ベストは旧記録欄に引き継ぎます。
+
+初回オンライン訪問でサービスワーカーが全アセットを取得すると、以降はオフラインで起動・プレイできます。対応ブラウザの「アプリをインストール」や「ホーム画面に追加」から設置できます。更新版のキャッシュが揃うと「新版に更新」が表示されます。インストールUIはブラウザに依存します。
+
+## 開発とテスト
+
+静的HTML/CSSとES Modulesで構成し、実行時のnpm依存はありません。Node.js 22、ブラウザ検証にはPythonとPlaywrightを使用します。
+
+```sh
+npm test
+npm run build
+python -m http.server 8000
 ```
 
----
+開発時は `http://localhost:8000/`、生成物は `http://localhost:8000/dist/`。ビルドは配信対象をdistへコピーし、その内容からキャッシュ版を計算してルートの `sw.js` も生成します。Pagesの既存設定は `main` のルート配信です。配信ファイルを変えたらビルドし、生成したサービスワーカーもコミットします。
 
-## 🌈 このLabは何？
-
-Childlike Typing Labは、タイピングを入口に、好奇心を刺激する小さな遊びの実験場です。
-
-速く打てることも楽しい。でも、知らなかったことに出会うこと、試してみること、小さな変化を発見することも楽しい。
-
-**練習を義務にするのではなく、遊びの中で自然に上達する。** そんな体験を目指しています。
-
-> Touch then Watch — まず触れて、それから観察する。
->
-> Keep Touching Childlike.
-
-## 🎮 3つの実験
-
-| 実験 | 内容 | ゴール |
-| :--- | :--- | :--- |
-| [🪐 宇宙探究](https://kentaro-oishi-c3creators.github.io/childlike-typing-lab/#cosmos) | 科学の豆知識をローマ字で入力し、星を集める | ランダムな5問をクリア |
-| [🌱 ことばの庭](https://kentaro-oishi-c3creators.github.io/childlike-typing-lab/#garden) | 探究心をくすぐるオリジナルの言葉を打ち、花を増やす | ランダムな5問をクリア |
-| [⚡ 60秒ダッシュ](https://kentaro-oishi-c3creators.github.io/childlike-typing-lab/#dash) | 次々と現れる英単語を入力する | 60秒間にできるだけ多くクリア |
-
-### 01 — DISCOVER / 宇宙探究
-
-光、重力、月、恒星など、身近な宇宙と科学の不思議を楽しもう。正しい文字を積み重ね、問題をクリアするたびに星が増えます。時間制限はないので、ゆっくり読んでから入力してもOK。
-
-### 02 — GROW / ことばの庭
-
-「失敗は新しい問いの種」「寄り道にも宝物がある」など、好奇心を育てるオリジナルのフレーズを収録。クリアするたびに花が増えていく、静かなタイピング体験です。
-
-### 03 — CHALLENGE / 60秒ダッシュ
-
-curiosity、explore、imagine など、探究にちなんだ英単語に挑戦。60秒でいくつ完成させられるか、自分自身の記録を更新しよう。
-
-## 🕹️ 遊び方
-
-1. [ポータルを開く](https://kentaro-oishi-c3creators.github.io/childlike-typing-lab/)。
-2. 気になる実験を選び、**スタート** を押す。
-3. キーボードを半角英数に切り替え、画面に表示された文字をそのまま入力する。
-4. 正しい文字を打つと進み、問題を完成すると次の問題へ。ミスしても途中から再挑戦できる。
-5. ゴールすると結果と自己ベストを表示。もう一度遊ぶも、別の実験へ移るも自由！
-
-| 操作 | 動作 |
-| --- | --- |
-| スタート | ゲーム開始 |
-| 文字キー | タイピング |
-| Esc / やり直し | 準備画面へ戻る |
-| もう一度 | 同じ実験に再挑戦 |
-| ポータルへ | 実験選択画面へ戻る |
-
-PCの物理キーボードを推奨します。スマートフォンでも入力欄をタップしてプレイできます。ローマ字は画面で指定された綴りを入力してください（複数の綴りへの対応は今後の検討事項です）。
-
-## 📊 自分の小さな成長を観察する
-
-- **クリア数**：完成させた問題の数
-- **タイム**：経過時間、60秒ダッシュでは残り時間
-- **正確率**：正しい入力数 ÷ 全入力数
-- **ミス数**：間違えた文字の入力回数（結果画面）
-- **打鍵速度**：1分あたりの正しい入力数（結果画面）
-- **自己ベスト**：宇宙探究・ことばの庭は最短クリア時間、60秒ダッシュは最大クリア数
-
-自己ベストはブラウザの LocalStorage に保存されます。アカウント作成やサーバーへのスコア送信はありません。別の端末やブラウザには引き継がれず、ブラウザデータを消すと記録も消えます。
-
-## 🛠️ 技術構成
-
-外部フレームワーク不要の、小さな静的Webアプリです。
-
-| 技術 | 用途 |
-| --- | --- |
-| HTML5 | ポータル・ゲーム画面 |
-| CSS3 | レスポンシブレイアウト、テーマ、進捗表示 |
-| Vanilla JavaScript | 出題、入力判定、タイマー、スコア |
-| LocalStorage | モードごとの自己ベスト |
-| GitHub Pages | 静的サイト公開 |
-
-```text
-childlike-typing-lab/
-├── index.html   # ポータル・全ゲーム・スタイル・ロジック
-└── README.md    # コンセプト・遊び方・開発ガイド
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+# 上記HTTPサーバーの起動中に、別ターミナルで実行
+LAB_URL=http://localhost:8000/dist/ python tests/browser.py
 ```
 
-### ローカルで動かす
+PowerShellでは先に `$env:LAB_URL='http://localhost:8000/dist/'` を設定します。`LAB_BROWSER` でChromium実行ファイル、`LAB_SHOTS` でスクリーンショット出力先を指定できます。E2Eは独立したブラウザプロフィールで実行します。
 
-```bash
-git clone https://github.com/kentaro-oishi-c3creators/childlike-typing-lab.git
-cd childlike-typing-lab
-python3 -m http.server 8000
-```
+| 場所 | 役割 |
+| --- | --- |
+| `src/core/` | ローマ字グラフ、入力、時計・採点、セーブ、出題パック検証、音 |
+| `src/content.js`, `art/` | オリジナル出題とベクターイラスト |
+| `src/game.js`, `src/labs.js`, `src/studio.js` | 3世界と追加実験の進行 |
+| `src/app.js`, `src/ui.js` | ハッシュルート、設定・統計・図鑑、共通表示 |
+| `tools/`, `tests/` | 静的ビルド、サービスワーカー生成、単体・ブラウザテスト |
 
-ブラウザで `http://localhost:8000` を開いてください。ビルドや依存パッケージのインストールは不要です。
+## 今後の候補
 
-### 実験を増やすには
+英語への全画面切り替えは未実装です。ゴーストはダッシュの自己ベストが対象です。公開ランキング、マルチプレイ、AI自動出題は実装していません。[実装ブリーフ](CODEX_BRIEF.md)
 
-`index.html` の `modes` に出題データがまとまっています。既存モードでは、日本語の表示文と入力文字列のペアを追加するだけで問題を増やせます。新しいモードを追加する場合は、ポータルのリンク、進行ルール、結果判定も合わせて変更してください。
-
-## 🔭 次の実験候補
-
-以下は未実装のアイデア。遊んでみて、面白そうなものから育てていきます。
-
-- [ ] Serendipity：毎回何が出るか分からない探究ステージ
-- [ ] 自由実験：好きな文章から問題をつくる
-- [ ] ローマ字入力の複数表記に対応
-- [ ] 星座や庭の成長演出を豊かにする
-- [ ] 効果音・サウンドのオン／オフ
-- [ ] 自己ベストだけでなく、成長履歴を見られるようにする
-- [ ] モバイル操作とアクセシビリティの改善
-
-## 🧭 開発の考え方
-
-**Touch → Watch → Learn → Next Touch.**
-
-完成してから触るのではなく、小さく公開して触ってみる。そこで起きた発見を次の実験につなげる。
-
-不具合や面白いアイデアは [Issues](https://github.com/kentaro-oishi-c3creators/childlike-typing-lab/issues) へ。
-
-## 🙏 Inspiration
-
-[稼ぐ力10ヶ条タイピング](https://saiu.chu.jp/typing/index.html)（はらくくるちゃんさん）の、文章をタイピングしながら楽しむアイデアに触発されて制作しました。本Labのコード・デザイン・出題文は独自に構成しています。元作品の公式アップデートではありません。
-
-## 📝 Version history
-
-| バージョン | 公開日 | 内容 |
-| --- | --- | --- |
-| v0.1 | 2026-12-11 | 3つの実験とポータル、結果表示、自己ベスト保存を公開 |
-
-ライセンスは現時点で未設定です。
-
----
-
-<div align="center">
-
-**Made with curiosity by C3CREATORS.**
-
-[🎮 Play Childlike Typing Lab](https://kentaro-oishi-c3creators.github.io/childlike-typing-lab/)
-
-Keep Touching Childlike.
-
-</div>
+制作 C3CREATORS。タイピングを通じて文章に出会う発想は、はらくくるちゃんさんの「稼ぐ力10ヶ条タイピング」から着想を得ました。ゲーム・出題・イラスト・合成音は独自制作です。[科学カードの出典](docs/rules.md)
